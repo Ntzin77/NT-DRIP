@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NT DRIP | Streetwear</title>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#1c1c1c;--card:#262626;--fg:#f5f5f5;--mut:#9a9a9a;--bd:#3a3a3a;--green:#3ef0b0}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--fg);font-family:'Space Mono',monospace}
+a{color:inherit;text-decoration:none}button{font-family:inherit;cursor:pointer;color:inherit;background:none;border:0}
+.wrap{max-width:1150px;margin:0 auto;padding:0 20px}
+.d{font-family:'Anton',sans-serif;letter-spacing:.02em}
+header{position:sticky;top:0;z-index:30;background:rgba(28,28,28,.95);border-bottom:1px solid var(--bd)}
+header .wrap{display:flex;justify-content:space-between;align-items:center;padding-top:16px;padding-bottom:16px}
+header nav{display:flex;gap:32px;font-size:12px;letter-spacing:.15em;text-transform:uppercase}
+.icons{display:flex;gap:20px;align-items:center}
+.cartbtn{position:relative;font-size:20px}
+.badge{position:absolute;top:-8px;right:-10px;background:var(--fg);color:var(--bg);border-radius:50%;width:16px;height:16px;font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.btn{display:inline-block;padding:13px 28px;font-size:12px;letter-spacing:.2em;text-transform:uppercase}
+.w{background:var(--fg);color:var(--bg)}.o{border:1px solid var(--bd);font-weight:700}.g{background:var(--green);color:#111;font-weight:700}
+.hero{position:relative;min-height:90vh;display:flex;align-items:center;overflow:hidden}
+.tag{font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:var(--mut);display:flex;align-items:center;gap:12px}
+.tag:before{content:"";width:32px;height:1px;background:var(--mut)}
+.hero h1{font-size:clamp(4rem,11vw,8.5rem);line-height:.95;margin:24px 0}
+.hero p{font-size:14px;line-height:1.7}.cta{margin-top:40px;display:flex;flex-wrap:wrap;gap:12px}
+.outline{position:absolute;right:0;bottom:-40px;font-size:clamp(12rem,22vw,18rem);color:transparent;-webkit-text-stroke:1px var(--bd);pointer-events:none}
+.marquee{background:var(--fg);color:var(--bg);overflow:hidden;padding:16px 0}
+.track{display:flex;gap:48px;width:max-content;animation:m 25s linear infinite;font-size:14px;letter-spacing:.2em}
+@keyframes m{to{transform:translateX(-50%)}}
+section.col{padding:80px 0}
+.head{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:16px}
+.head h2{font-size:clamp(3rem,6vw,4rem)}.head p{font-size:12px;color:var(--mut);max-width:260px;text-align:right}
+.filters{margin-top:32px;display:flex;gap:8px;flex-wrap:wrap}
+.filters button{border:1px solid var(--bd);border-radius:99px;padding:6px 16px;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
+.filters button.on{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.grid{margin-top:40px;display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,1fr)}header nav{display:none}}
+.card{background:var(--card);border:1px solid var(--bd);display:flex;flex-direction:column}
+.ph{position:relative;aspect-ratio:3/4;overflow:hidden}.ph img{width:100%;height:100%;object-fit:cover}
+.pill{position:absolute;top:8px;font-size:10px;padding:4px 10px;border-radius:99px;text-transform:uppercase}
+.pill.c{left:8px;background:var(--bg)}.pill.s{right:8px;background:var(--fg);color:var(--bg)}
+.info{padding:16px;display:flex;flex-direction:column;flex:1}
+.info h3{font-size:12px;letter-spacing:.08em;text-transform:uppercase}.info .pr{margin:8px 0 16px;font-weight:700}
+.add{margin-top:auto;border:1px solid var(--bd);padding:10px;font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+.add:hover{border-color:var(--fg)}
+.man{border-top:1px solid var(--bd);border-bottom:1px solid var(--bd);padding:96px 20px;background-image:repeating-linear-gradient(135deg,transparent 0 40px,rgba(255,255,255,.02) 40px 41px)}
+.man .in{max-width:640px;margin:0 auto}.man h2{font-size:clamp(3rem,6vw,4rem);margin:16px 0}.man p.t{font-size:14px;line-height:2}
+.stats{display:flex;gap:48px;margin-top:48px;flex-wrap:wrap}.stats b{font-size:2.5rem;display:block}.stats span{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--mut)}
+.contato{padding:96px 20px;text-align:center}.contato h2{font-size:clamp(3rem,7vw,5rem)}.contato p{margin:32px 0 40px;font-size:14px;line-height:1.7}
+footer{border-top:1px solid var(--bd);padding:40px 20px;text-align:center;font-size:12px;color:var(--mut)}footer .d{font-size:24px;color:var(--fg);margin-bottom:12px}
+.fab{position:fixed;right:20px;bottom:20px;z-index:30;width:56px;height:56px;border-radius:50%;background:var(--green);display:flex;align-items:center;justify-content:center;box-shadow:0 8px 24px rgba(0,0,0,.4)}
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:40;display:none}.ov.on{display:block}
+.cart{position:fixed;top:0;right:0;height:100%;width:100%;max-width:380px;background:var(--card);border-left:1px solid var(--bd);z-index:50;display:flex;flex-direction:column;transform:translateX(100%);transition:.3s}
+.cart.on{transform:none}.ch{display:flex;justify-content:space-between;align-items:center;padding:24px;border-bottom:1px solid var(--bd)}.ch h2{font-size:24px}
+.items{flex:1;overflow-y:auto;padding:0 24px}.it{display:flex;gap:16px;padding:20px 0;border-bottom:1px solid var(--bd)}
+.it img{width:64px;height:80px;object-fit:cover}.it p{font-size:12px}.it .n{font-weight:700;text-transform:uppercase}.it .m{color:var(--mut);margin-top:4px}
+.q{display:flex;gap:12px;align-items:center;margin-top:8px}.q button{background:#333;width:24px;height:24px}
+.rm{margin-top:8px;font-size:10px;letter-spacing:.12em;color:var(--mut);text-transform:uppercase}
+.cf{border-top:1px solid var(--bd);padding:24px;display:flex;flex-direction:column;gap:12px}
+.row{display:flex;justify-content:space-between;font-size:12px}.row.t{font-size:14px;font-weight:700;border-top:1px solid var(--bd);padding-top:12px}
+.cf a{text-align:center;padding:13px;font-size:11px;letter-spacing:.15em;text-transform:uppercase}
+svg{width:20px;height:20px;fill:currentColor}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <a href="#inicio" class="d" style="font-size:24px">NT DRIP</a>
+  <nav><a href="#colecao">Coleção</a><a href="#manifesto">Manifesto</a><a href="#contato">Contato</a></nav>
+  <div class="icons"><a class="wa" target="_blank" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.6-.1 1.2z"/></svg></a>
+  <button class="cartbtn" onclick="abrir()" aria-label="Carrinho">🛒<span class="badge" id="qtd">0</span></button></div>
+</div></header>
+
+<section class="hero" id="inicio"><div class="wrap" style="width:100%">
+  <p class="tag">Coleção 2025</p>
+  <h1 class="d">ESTILO QUE<br>DEFINE<br>ATITUDE.</h1>
+  <p>Peças que falam por você.<br>Streetwear construído para quem lidera.</p>
+  <div class="cta"><a href="#colecao" class="btn w">Ver coleção</a><a class="btn o wa" target="_blank">Falar no WhatsApp</a></div>
+</div><span class="outline d">DRIP</span></section>
+
+<div class="marquee"><div class="track d" id="track"></div></div>
+
+<section class="col wrap" id="colecao">
+  <div class="head"><h2 class="d">COLEÇÃO</h2><p>Peças selecionadas para quem não abre mão do estilo</p></div>
+  <div class="filters" id="filtros"></div>
+  <div class="grid" id="grid"></div>
+</section>
+
+<section class="man" id="manifesto"><div class="in">
+  <p class="tag">Manifesto</p><h2 class="d">MAIS QUE ROUPAS.</h2>
+  <p class="t">A NT DRIP nasceu nas ruas e carrega a essência de quem vive autêntico, sem pedir permissão para ser diferente. Minimalismo, atitude e qualidade em cada costura.</p>
+  <div class="stats"><div><b class="d">100+</b><span>Peças exclusivas</span></div><div><b class="d">5★</b><span>Avaliação média</span></div><div><b class="d">48H</b><span>Entrega expressa</span></div></div>
+</div></section>
+
+<section class="contato" id="contato">
+  <h2 class="d">FALE COM A GENTE</h2>
+  <p>Dúvidas sobre produtos, tamanhos ou entregas?<br>Nossa equipe responde rápido pelo WhatsApp.</p>
+  <a class="btn g wa" target="_blank">Chamar no WhatsApp</a>
+  <p style="margin:24px 0 0;font-size:12px;color:var(--mut)">(98) 98602-7639</p>
+</section>
+
+<footer><p class="d">NT DRIP</p><p>© 2026 NT DRIP - Todos os direitos reservados.</p></footer>
+
+<a class="fab wa" target="_blank" aria-label="WhatsApp" style="color:#111"><svg viewBox="0 0 24 24" style="width:26px;height:26px"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg></a>
+
+<div class="ov" id="ov" onclick="fechar()"></div>
+<aside class="cart" id="cart">
+  <div class="ch"><h2 class="d">CARRINHO</h2><button onclick="fechar()" style="font-size:20px">✕</button></div>
+  <div class="items" id="itens"></div>
+  <div class="cf">
+    <div class="row"><span>Subtotal</span><span id="sub">R$ 0,00</span></div>
+    <div class="row t"><span>Total</span><span id="tot">R$ 0,00</span></div>
+    <a class="g" id="pedido1" target="_blank">Contato via WhatsApp</a>
+    <a class="w" id="pedido2" target="_blank">Finalizar compra →</a>
+  </div>
+</aside>
+
+<script>
+const WHATS="https://wa.me/5598986027639";
+const img=id=>`https://images.unsplash.com/photo-${id}?w=600&q=80`;
+const produtos=[
+ {id:1,nome:"Camiseta Essentials Branca",preco:79.9,cat:"Camiseta",foto:img("1521572163474-6864f9cf17ab"),selo:"NOVO"},
+ {id:2,nome:"Camiseta Oversized Preta",preco:89.9,cat:"Camiseta",foto:img("1583743814966-8936f5b7be1a")},
+ {id:3,nome:"Camiseta Gráfica NT",preco:94.9,cat:"Camiseta",foto:img("1576566588028-4147f3842f27")},
+ {id:4,nome:"Moletom Oversized Cinza",preco:159.9,cat:"Moletom",foto:img("1556821840-3a63f95609a7"),selo:"TOP"},
+ {id:5,nome:"Moletom Preto Streetwear",preco:179.9,cat:"Moletom",foto:img("1620799140408-edc6dcb6d633")},
+ {id:6,nome:"Calça Cargo Wide Leg",preco:189.9,cat:"Calça",foto:img("1542272604-787c3835535d"),selo:"NOVO"},
+ {id:7,nome:"Calça Jogger Preta",preco:149.9,cat:"Calça",foto:img("1624378439575-d8705ad7ae80")},
+ {id:8,nome:"Jaqueta Bomber NT",preco:249.9,cat:"Jaqueta",foto:img("1591047139829-d91aecb6caea"),selo:"TOP"},
+ {id:9,nome:"Jaqueta Jeans Street",preco:229.9,cat:"Jaqueta",foto:img("1551028719-00167b16eac5")},
+ {id:10,nome:"Calça Baggy Jeans",preco:199.9,cat:"Calça",foto:img("1594633312681-425c7b97ccd1")},
+ {id:11,nome:"Moletom Zip Tech",preco:199.9,cat:"Moletom",foto:img("1618354691373-d851c5c3a990")},
+ {id:12,nome:"Jaqueta Puffer Drip",preco:289.9,cat:"Jaqueta",foto:img("1578587018452-892bacefd3f2"),selo:"NOVO"}];
+const filtros={Todos:null,Camisetas:"Camiseta",Moletons:"Moletom","Calças":"Calça",Jaquetas:"Jaqueta"};
+let filtro="Todos",carrinho=[];
+const brl=n=>"R$ "+n.toFixed(2).replace(".",",");
+document.querySelectorAll(".wa").forEach(a=>a.href=WHATS);
+document.getElementById("track").innerHTML=Array(4).fill(["NT DRIP","NOVA COLEÇÃO","STREETWEAR","FRETE GRÁTIS"]).flat().map(t=>`<span>${t} ·</span>`).join("");
+function renderFiltros(){document.getElementById("filtros").innerHTML=Object.keys(filtros).map(f=>`<button class="${f===filtro?"on":""}" onclick="filtro='${f}';renderFiltros();renderGrid()">${f}</button>`).join("")}
+function renderGrid(){document.getElementById("grid").innerHTML=produtos.filter(p=>!filtros[filtro]||p.cat===filtros[filtro]).map(p=>`
+ <div class="card"><div class="ph"><img src="${p.foto}" alt="${p.nome}" loading="lazy"><span class="pill c">${p.cat}</span>${p.selo?`<span class="pill s">${p.selo}</span>`:""}</div>
+ <div class="info"><h3>${p.nome}</h3><p class="pr">${brl(p.preco)}</p><button class="add" onclick="add(${p.id})">+ Adicionar ao carrinho</button></div></div>`).join("")}
+function add(id){const i=carrinho.find(i=>i.id===id);i?i.q++:carrinho.push({id,q:1});render();abrir()}
+function muda(id,d){const i=carrinho.find(i=>i.id===id);i.q+=d;carrinho=carrinho.filter(i=>i.q>0);render()}
+function render(){
+ const lista=carrinho.map(i=>({...produtos.find(p=>p.id===i.id),q:i.q}));
+ const total=lista.reduce((s,p)=>s+p.preco*p.q,0);
+ document.getElementById("qtd").textContent=lista.reduce((s,p)=>s+p.q,0);
+ document.getElementById("itens").innerHTML=lista.length?lista.map(p=>`
+  <div class="it"><img src="${p.foto}" alt=""><div><p class="n">${p.nome}</p><p class="m">${brl(p.preco)}</p>
+  <div class="q"><button onclick="muda(${p.id},-1)">−</button><span>${p.q}</span><button onclick="muda(${p.id},1)">+</button></div>
+  <button class="rm" onclick="muda(${p.id},-${p.q})">Remover</button></div></div>`).join(""):`<p style="padding:24px 0;font-size:14px;color:var(--mut)">Seu carrinho está vazio.</p>`;
+ document.getElementById("sub").textContent=brl(total);document.getElementById("tot").textContent=brl(total);
+ const txt="Olá! Quero fazer um pedido:\n"+lista.map(p=>`${p.q}x ${p.nome} - ${brl(p.preco*p.q)}`).join("\n")+`\nTotal: ${brl(total)}`;
+ const link=lista.length?WHATS+"?text="+encodeURIComponent(txt):WHATS;
+ document.getElementById("pedido1").href=link;document.getElementById("pedido2").href=link;
+}
+function abrir(){document.getElementById("cart").classList.add("on");document.getElementById("ov").classList.add("on")}
+function fechar(){document.getElementById("cart").classList.remove("on");document.getElementById("ov").classList.remove("on")}
+renderFiltros();renderGrid();render();
+</script>
+</body>
+</html>
